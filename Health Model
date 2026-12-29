@@ -1,0 +1,12 @@
+package health.model;
+import java.time.LocalTime;
+public class Appointment {     private final String token;     private final Patient patient;               // association     private final Doctor doctor;                 // association     private final LocalTime time;                // null = waiting / emergency     private final ConsultationMode mode;
+    public Appointment(String token, Patient patient, Doctor doctor, LocalTime time) {         this(token, patient, doctor, time, ConsultationMode.IN_PERSON);     }
+    public Appointment(String token, Patient patient, Doctor doctor, LocalTime time,                        ConsultationMode mode) {         if (token == null || patient == null || doctor == null || mode == null)             throw new IllegalArgumentException("Missing appointment data");         if (mode == ConsultationMode.TELE && patient.isUrgent())             throw new IllegalArgumentException("Emergency cannot be tele-consultation");         this.token = token;         this.patient = patient;         this.doctor = doctor;         this.time = time;         this.mode = mode;     }     public String getToken() { return token; }     public Patient getPatient() { return patient; }     public Doctor getDoctor() { return doctor; }     public LocalTime getTime() { return time; }     public ConsultationMode getMode() { return mode; } } health/model/AppointmentPatient.java
+package health.model;
+import java.math.BigDecimal;
+public class AppointmentPatient extends Patient {     private static final BigDecimal BOOKING_CHARGE = new BigDecimal("20");     public AppointmentPatient(String id, String name, int age) { super(id, name, age); }
+    @Override public int calculatePriority() { return isSenior() ? 60 : 20; }
+    @Override public BigDecimal calculateFee(BigDecimal base) { return base.add(BOOKING_CHARGE);
+            }
+} 
