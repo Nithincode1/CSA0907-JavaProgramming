@@ -1,0 +1,25 @@
+T1|Register first patient|1|1|PASS
+T2|Senior priority at age 60|2|2|PASS
+T3|Priority at age 59|1|1|PASS
+T4|Age 0 accepted|0|0|PASS
+T5|Age 120 accepted|120|120|PASS
+T6|Age 121 rejected|IllegalArgumentEx|IllegalArgumentEx|PASS
+T7|Age -1 rejected|IllegalArgumentEx|IllegalArgumentEx|PASS
+T8|Blank ID rejected|IllegalArgumentEx|IllegalArgumentEx|PASS
+T9|Negative fee rejected|IllegalArgumentEx|IllegalArgumentEx|PASS
+T10|Duplicate ID rejected|IllegalArgumentEx|IllegalArgumentEx|PASS
+T11|Equal IDs are equal|true|true|PASS
+T12|Emergency called first|Ravi|Ravi|PASS
+T13|Senior before adult|Meena|Meena|PASS
+T14|Then token order|Arun|Arun|PASS
+T15|Empty queue|null|null|PASS
+T16|First slot allocated|0|0|PASS
+T17|Slot conflict rejected|IllegalStateEx|IllegalStateEx|PASS
+T18|Last slot allocated|1|1|PASS
+T19|No slot left|null|null|PASS
+T20|Tele mode stored|TELE|TELE|PASS
+T21|Eligible: subsidised fee|150.00|150.00|PASS
+T22|Ineligible: full fee|300.00|300.00|PASS
+T23|Old constructor unchanged|300.00|300.00|PASS
+T24|Double payment rejected|IllegalStateEx|IllegalStateEx|PASS
+TOTAL 24/24 passed

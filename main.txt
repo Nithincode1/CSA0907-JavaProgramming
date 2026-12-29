@@ -1,0 +1,9 @@
+Token 1 Arun   WALK-IN     priority 1
+Token 2 Latha  APPOINTMENT priority 1
+Token 3 Meena  WALK-IN     priority 2
+Token 4 Ravi   EMERGENCY   priority 3
+Arun 2027-01-04T09:00 IN_PERSON Rs 300.00
+Latha 2027-01-04T09:15 TELE Rs 150.00
+Call order: Ravi Meena Arun Latha
+To Arun: visit recorded
+Branch-A: registered=4, waiting=0, bills=2, billed=450.00, collected=300.00
